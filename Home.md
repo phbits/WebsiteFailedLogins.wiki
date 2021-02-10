@@ -1,0 +1,15 @@
+## Welcome to the WebsiteFailedLogins wiki! ##
+
+Here you'll find details of this PowerShell module not included in the README.md or expanding on it.
+
+### Description ###
+
+This PowerShell module was created to identify the following scenarios affecting IIS hosted websites.
+
+1. Brute Force Login Attempts - excessive failed logins from a single IP address and often targeting a single account.
+2. Password Spraying Attempts - excessive failed logins from a single IP address using a single password across multiple user accounts.
+3. Distributed Login Attempts - either of the above techniques being sourced from multiple IP addresses.
+
+It leverages Microsoft Logparser and a configuration file to parse the target website's IIS logs. When a threshold is met or exceeded an alert is generated via standard out, email, and/or written to a Windows Event Log. No changes are needed on the webserver. This module can even run on a separate system where there's access to the IIS logs.
+
+To be clear, this module serves as an Intrusion Detection System (IDS) where it only alerts when failed login attempts are found. For more information about this and how to do something with an alert see: Taking Action.
