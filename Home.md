@@ -1,4 +1,4 @@
-Welcome to the WebsiteFailedLogins wiki! Here you'll find information not included in the README.md or in more detail.
+Welcome to the WebsiteFailedLogins wiki! Here you'll find information not included in README.md or in more detail.
 
 ### Description ###
 
