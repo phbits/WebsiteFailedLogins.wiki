@@ -1,6 +1,6 @@
 Welcome to the WebsiteFailedLogins wiki! Here you'll find information not included in README.md or in more detail.
 
-### Description ###
+### Module Description ###
 
 This PowerShell module was created to identify the following scenarios affecting IIS hosted websites.
 
