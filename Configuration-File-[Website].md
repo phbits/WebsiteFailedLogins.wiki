@@ -1,0 +1,97 @@
+## [Website] Sitename ##
+
+The sitename of a website is logged in the IIS log field `s-sitename`. This value is used to identify the target website since multiple host headers and/or IP addresses can be bound to it.
+
+The PowerShell cmdlet `Get-IISSite` will show the ID for each website. That ID can be appended to W3SVC to create the sitename.
+
+As an example, a website with ID=1 would have sitename=w3svc1
+
+Example Value:
+```ini
+Sitename = W3SVC1
+```
+
+## [Website] Authentication ##
+
+There are three options for choosing authentication.
+
+1. `Basic` - This method of authentication occurs in the browser via request/response headers and will generate an HTTP 401 response when authentication fails. Authentication credentials are included in every request as base64 encoded values.
+2. `Windows` - Like basic authentication, this technique occurs in the browser via request/response headers and generates an HTTP 401 when authentication fails. NTLM is used almost exclusively since Kerberos requires additional server-side configurations and KDC accessibility.
+3. `Forms` - Authentication is handled solely by the website/application. Thus, requiring additional configuration settings to be specified (i.e. `UrlPath`) since not all implementations respond to failed authentication with an HTTP 401.
+
+   > **NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
+
+Example Value:
+```ini
+Authentication = Windows
+```
+
+## [Website] HttpResponse ##
+
+When a failed login occurs, the HTTP response code (IIS log field `sc-status`) must be specified here. For Basic and Windows authentication it will most likely be 401. Forms should also be 401 though it could be different based on implementation.
+
+Example Value:
+```ini
+HttpResponse = 401
+```
+
+## [Website] UrlPath ##
+
+Only necessary if `Authentication = Forms`. Specify the URL path (IIS log field `cs-uri-stem`) where credentials are submitted for authentication.
+
+Since implementations of Forms Authentication can vary, specifying the URL path helps identify failed logins when HTTP response codes are nonstandard.
+
+**NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
+
+Example Value:
+```ini
+UrlPath = /login.aspx
+```
+
+## [Website] LogPath ##
+
+Folder containing the IIS logs for the target website. For best performance archive old logs so they no longer reside in this directory. This is because Logparser will recursively check every log in the specified folder and will incur a significant performance hit if there are gigabytes upon gigabytes of logs.
+
+If the environment is a web server farm, specify the parent folder containing IIS logs from each server. Logparser will recursively search the provided directory.
+```text
+W3SVC1
+    ├───Server1
+    ├───Server2
+    └───Server3
+```
+
+Example Value:
+```ini
+LogPath = D:\inetpub\logs\LogFiles\W3SVC1
+```
+
+## [Website] FailedLoginsPerIP ##
+
+The number of failed logins from a single IP address having occurred since the `StartTime` that will trigger an alert.
+
+Example Value:
+```ini
+FailedLoginsPerIP = 20
+```
+
+## [Website] TotalFailedLogins ##
+
+The total number of failed logins having occurred since the `StartTime` that will trigger an alert. This technique is useful for identifying failed logins where multiple IP addresses operate at a threshold below what is set for `FailedLoginsPerIP`.
+
+Example Value:
+```ini
+TotalFailedLogins = 40
+```
+
+## [Website] StartTime ##
+
+Number of seconds from when the script is launched to establish the `StartTime`. Any requests from that point forward will be included.
+
+For example, if the window is 1800 seconds (30 minutes), `StartTime` will be calculated using: `(Get-Date).AddSeconds(-1800)`
+
+Recommend establishing this setting so there's overlap with how frequently it's launched. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched.
+
+Example Value:
+```ini
+StartTime = 1800
+```
