@@ -1,6 +1,4 @@
-## Welcome to the WebsiteFailedLogins wiki! ##
-
-Here you'll find details of this PowerShell module not included in the README.md or expanding on it.
+Welcome to the WebsiteFailedLogins wiki! Here you'll find information not included in the README.md or in more detail.
 
 ### Description ###
 
