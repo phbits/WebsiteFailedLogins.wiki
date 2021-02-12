@@ -11,8 +11,8 @@ LogName = Application
 
 ## [WinEvent] EntryType ##
 
+Select one of the following: Error, FailureAudit, Information, SuccessAudit, Warning
 
-Error|FailureAudit|Information|SuccessAudit|Warning
 #### Example Value ####
 ```ini
 EntryType = Warning
@@ -34,7 +34,8 @@ Source = WebsiteFailedLogins
 ```
 
 ## [WinEvent] FailedLoginsPerIPEventId ##
-Event Id when logging an IP that exceeds threshold FailedLoginsPerIP
+
+Event Id when logging an IP that exceeds threshold [FailedLoginsPerIP](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-failedloginsperip).
 
 #### Example Value ####
 ```ini
@@ -43,7 +44,7 @@ FailedLoginsPerIPEventId = 10
 
 ## [WinEvent] TotalFailedLoginsEventId ##
 
-Event Id logged when all failed requests exceed threshold TotalFailedLogins
+Event Id logged when all failed requests exceed threshold [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-totalfailedlogins).
 
 #### Example Value ####
 ```ini
