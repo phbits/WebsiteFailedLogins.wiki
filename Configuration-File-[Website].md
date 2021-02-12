@@ -4,9 +4,9 @@ The sitename of a website is logged in the IIS log field `s-sitename`. This valu
 
 The PowerShell cmdlet `Get-IISSite` will show the ID for each website. That ID can be appended to W3SVC to create the sitename.
 
-As an example, a website with ID=1 would have sitename=w3svc1
+As an example, a website with `ID = 1` would have `Sitename = w3svc1`.
 
-Example Value:
+#### Example Value ####
 ```ini
 Sitename = W3SVC1
 ```
@@ -21,7 +21,7 @@ There are three options for choosing authentication.
 
    > **NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
 
-Example Value:
+#### Example Value ####
 ```ini
 Authentication = Windows
 ```
@@ -30,7 +30,7 @@ Authentication = Windows
 
 When a failed login occurs, the HTTP response code (IIS log field `sc-status`) must be specified here. For Basic and Windows authentication it will most likely be 401. Forms should also be 401 though it could be different based on implementation.
 
-Example Value:
+#### Example Value ####
 ```ini
 HttpResponse = 401
 ```
@@ -43,7 +43,7 @@ Since implementations of Forms Authentication can vary, specifying the URL path 
 
 > **NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
 
-Example Value:
+#### Example Value ####
 ```ini
 UrlPath = /login.aspx
 ```
@@ -52,7 +52,7 @@ UrlPath = /login.aspx
 
 Folder containing the IIS logs for the target website. For best performance archive old logs so they no longer reside in this directory. This is because Logparser will recursively check every log in the specified folder and will incur a significant performance hit if there are gigabytes upon gigabytes of logs.
 
-If the environment is a web server farm, specify the parent folder containing IIS logs from each server. Logparser will recursively search the provided directory.
+If the environment is a web server farm, specify the parent folder containing IIS logs from each server. Logparser will recursively search the provided directory. The example value is configured as `LogPath = D:\inetpub\logs\LogFiles\W3SVC1`, so IIS logs from all servers should be subfolders as shown below.
 ```text
 W3SVC1
     ├───Server1
@@ -60,7 +60,7 @@ W3SVC1
     └───Server3
 ```
 
-Example Value:
+#### Example Value ####
 ```ini
 LogPath = D:\inetpub\logs\LogFiles\W3SVC1
 ```
@@ -69,7 +69,7 @@ LogPath = D:\inetpub\logs\LogFiles\W3SVC1
 
 The number of failed logins from a single IP address having occurred since the `StartTime` that will trigger an alert.
 
-Example Value:
+#### Example Value ####
 ```ini
 FailedLoginsPerIP = 20
 ```
@@ -78,7 +78,7 @@ FailedLoginsPerIP = 20
 
 The total number of failed logins having occurred since the `StartTime` that will trigger an alert. This technique is useful for identifying failed logins where multiple IP addresses operate at a threshold below what is set for `FailedLoginsPerIP`.
 
-Example Value:
+#### Example Value ####
 ```ini
 TotalFailedLogins = 40
 ```
@@ -91,7 +91,7 @@ For example, if the window is 1800 seconds (30 minutes), `StartTime` will be cal
 
 Recommend establishing this setting so there's overlap with prior invokations. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched. While this may cause an IP to be flagged multiple times for the same traffic, it ensures failed logins are calculated across each time the module is launched and aims at preventing traffic from flying under the radar.
 
-Example Value:
+#### Example Value ####
 ```ini
 StartTime = 1800
 ```
