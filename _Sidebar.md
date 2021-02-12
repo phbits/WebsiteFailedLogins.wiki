@@ -15,3 +15,6 @@
 * [[Smtp]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BSmtp%5D)
 
 * [[WinEvent]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWinEvent%5D)
+
+[Performance](https://github.com/phbits/WebsiteFailedLogins/wiki/Performance)
+
