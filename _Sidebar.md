@@ -11,3 +11,5 @@
 * [[Logparser]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BLogparser%5D)
 
 * [[Alert]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BAlert%5D)
+
+* [[Smtp]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BSmtp%5D)
