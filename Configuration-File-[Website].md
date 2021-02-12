@@ -41,7 +41,7 @@ Only necessary if `Authentication = Forms`. Specify the URL path (IIS log field 
 
 Since implementations of Forms Authentication can vary, specifying the URL path helps identify failed logins when HTTP response codes are nonstandard.
 
-**NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
+> **NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
 
 Example Value:
 ```ini
@@ -89,7 +89,7 @@ Number of seconds from when the script is launched to establish the `StartTime`.
 
 For example, if the window is 1800 seconds (30 minutes), `StartTime` will be calculated using: `(Get-Date).AddSeconds(-1800)`
 
-Recommend establishing this setting so there's overlap with how frequently it's launched. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched.
+Recommend establishing this setting so there's overlap with prior invokations. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched. While this may cause an IP to be flagged multiple times for the same traffic, it ensures failed logins are calculated across each time the module is launched and aims at preventing traffic from flying under the radar.
 
 Example Value:
 ```ini
