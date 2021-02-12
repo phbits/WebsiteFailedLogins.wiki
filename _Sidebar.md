@@ -1,0 +1,11 @@
+[Home](https://github.com/phbits/WebsiteFailedLogins/wiki)
+
+[Prerequisites](https://github.com/phbits/WebsiteFailedLogins/wiki/Prerequisites)
+
+[Permissions](https://github.com/phbits/WebsiteFailedLogins/wiki/Permissions)
+
+[Configuration File](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File)
+
+* [[Website]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D)
+
+* [[Logparser]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BLogparser%5D)
