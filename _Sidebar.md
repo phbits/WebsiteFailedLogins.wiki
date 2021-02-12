@@ -9,3 +9,5 @@
 * [[Website]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D)
 
 * [[Logparser]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BLogparser%5D)
+
+* [[Alert]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BAlert%5D)
