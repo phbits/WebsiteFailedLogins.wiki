@@ -13,3 +13,5 @@
 * [[Alert]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BAlert%5D)
 
 * [[Smtp]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BSmtp%5D)
+
+* [[WinEvent]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWinEvent%5D)
