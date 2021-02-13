@@ -18,3 +18,4 @@
 
 [Performance](https://github.com/phbits/WebsiteFailedLogins/wiki/Performance)
 
+[How to Launch](https://github.com/phbits/WebsiteFailedLogins/wiki/How-to-Launch)
