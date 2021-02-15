@@ -10,4 +10,4 @@ This PowerShell module was created to identify the following scenarios affecting
 
 It leverages Microsoft Logparser and a configuration file to parse the target website's IIS logs. When a threshold is met or exceeded an alert is generated via standard out, email, and/or written to a Windows Event Log. No changes are needed on the webserver. This module can even run on a separate system where there's access to the IIS logs.
 
-To be clear, this module serves as an Intrusion Detection System (IDS) where it only alerts when failed login attempts are found. For more information about this and how to do something with an alert see: Taking Action.
+To be clear, this module serves as an Intrusion Detection System (IDS) where it only alerts when failed login attempts are found. For more information about how to do something with an alert see: [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action).
