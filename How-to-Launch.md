@@ -14,7 +14,7 @@ Be sure to run the PowerShell prompt using the same user account that will be us
 
 For larger organizations, this method is likely preferred since the Smtp and/or WinEvent alert can be integrated into the appropriate channels (e.g. ticketing, SIEM, etc).
 
-Launching this module via Task Scheduler should occur more frequently than what is set for `StartTime` as this will provide overlap. For example, if this module was configured `StartTime = 1800` (30 minutes), scheduling it to run every 600 seconds (10 minutes) would provide overlap by including logs from the last three invocations. While this technique will result in an IP being reported multiple times for the same traffic, it also ensures IPs are not missed between each time the module runs.
+Launching this module via Task Scheduler should occur more frequently than what is set for `StartTime` as this will provide overlap. For example, if this module was configured `StartTime = 1800` (30 minutes), scheduling it to run every 600 seconds (10 minutes) would provide overlap by including logs from the last three invocations. While this technique will result in an IP being reported multiple times for the same traffic, it also ensures IP traffic rates are calculated over a greater timespan. Additionally, this technique helps address log drift. Writing a log entry for each request as it comes is terribly inefficient. So IIS will queue a number of records to make a single write. This may cause a request to not show up in the log for some time and thus the term log drift. This overlapping approach aims at addressing this.
 
 The shortest occurrence one should use with this module is 5 minutes. If a shorter window is necessary, consider implementing a real-time monitor via ModSecurity or similar Web Application Firewall (WAF).
 
@@ -22,4 +22,10 @@ Once the configuration file has been finalized and no longer produces errors, co
 
 ## 3. Invoked by a Wrapper ##
 
-This technique includes running WebsiteFailedLogins within another PowerShell script which would then be invoked via Scheduled Tasks. The benefit of this method is custom logic can be used to process results. For example, IP addresses can be submitted to abuseipdb.com or immediately blocked in IIS.
+This technique requires invoking WebsiteFailedLogins within another PowerShell script that would be launched via Scheduled Tasks. The benefit is having any combination of custom logic to process results. For example, 
+* Results can be formatted and submitted to abuseipdb.com
+* Results can be immediately blocked in IIS using cmdlets from the [IISAdministration](https://docs.microsoft.com/en-us/powershell/module/iisadministration/) module
+* Results can be blocked any programmatically feasible way
+* Vulnerability scanners can be excluded
+* Previously blocked IPs can be removed after some timespan
+
