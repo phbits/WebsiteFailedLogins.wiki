@@ -2,7 +2,7 @@
 
 Friendly name of website being monitored. Can be any string meeting the regex: `"^[a-zA-Z0-9-_\. ]{1,50}$"`. This value is logged in the message body allowing easier identification of website being monitored.
 
-#### Example Value ####
+#### Example Values ####
 ```ini
 FriendlyName = www.domain.com
 ```
@@ -97,9 +97,9 @@ TotalFailedLogins = 40
 
 ## [Website] StartTime ##
 
-Number of seconds from when the script is launched to establish the `StartTime`. Any requests from that point forward will be included.
+Number of seconds from when the script is launched to establish the `StartTime`. Any requests from that point forward will be included. Since IIS logs via UTC, all timestamps use UTC as well.
 
-For example, if the window is 1800 seconds (30 minutes), `StartTime` will be calculated using: `(Get-Date).AddSeconds(-1800)`
+For example, if the window is 1800 seconds (30 minutes), `StartTime` will be calculated using: `(Get-Date).ToUniversalTime().AddSeconds(-1800)`
 
 Recommend establishing this setting so there's overlap with prior invokations. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched. While this may cause an IP to be flagged multiple times for the same traffic, it ensures failed logins are calculated across each time the module is launched and aims at preventing traffic from flying under the radar.
 
