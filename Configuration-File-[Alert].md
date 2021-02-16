@@ -9,7 +9,7 @@ Three alert methods are available to choose from. While `stdout` is always used,
 * `Standard Out (stdout)` - This option is always enabled. Since an object is returned it allows one to build a wrapper that can take action on the alerts.
 
 
-#### Example Value ####
+#### Example Values ####
 ```ini
 Method = WinEvent
 ```
