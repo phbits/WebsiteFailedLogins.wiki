@@ -1,3 +1,7 @@
+## [Website] FriendlyName ##
+
+Friendly name of website being monitored. Can be any string meeting the regex: `"^[a-zA-Z0-9-_\.]{1,50}$"`. This value is logged in the message body allowing easier identification of website being monitored.
+
 ## [Website] Sitename ##
 
 The sitename of a website is logged in the IIS log field `s-sitename`. This value is used to identify the target website since multiple host headers and/or IP addresses can be bound to it.
