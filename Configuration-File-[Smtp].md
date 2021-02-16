@@ -73,7 +73,7 @@ Ensure NTFS permissions on the PSCredential xml file are tuned to only allow acc
 
 To not use smtp credentials, leave this setting blank as shown in the example below.
 
-#### Example Value ####
+#### Example Values ####
 ```ini
 CredentialXml = D:\Tools\WebsiteFailedLogins-Smtp-Credentials.xml
 ```
