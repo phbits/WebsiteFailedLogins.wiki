@@ -1,6 +1,14 @@
 ## [Website] FriendlyName ##
 
-Friendly name of website being monitored. Can be any string meeting the regex: `"^[a-zA-Z0-9-_\.]{1,50}$"`. This value is logged in the message body allowing easier identification of website being monitored.
+Friendly name of website being monitored. Can be any string meeting the regex: `"^[a-zA-Z0-9-_\. ]{1,50}$"`. This value is logged in the message body allowing easier identification of website being monitored.
+
+#### Example Value ####
+```ini
+FriendlyName = www.domain.com
+```
+```ini
+FriendlyName = Main Website 1
+```
 
 ## [Website] Sitename ##
 
