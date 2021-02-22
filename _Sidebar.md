@@ -20,4 +20,6 @@
 
 [How to Launch](https://github.com/phbits/WebsiteFailedLogins/wiki/How-to-Launch)
 
+[Returned Object](https://github.com/phbits/WebsiteFailedLogins/wiki/Returned-Object)
+
 [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action)
