@@ -1,10 +1,14 @@
-While the module has extensive tests to verify sufficient access, here are the permission requirements.
+While the module has extensive tests to verify access, here are the permission requirements.
 
 ### Administrator ###
 
-There is one instance where Administrator permission is needed and that is to register a new Source in the Application Event Log.
-This is only necessary if using `WinEvent` as an Alert Method. Once the source is registered, Administrator permission is no longer needed.
+Only necessary if using `WinEvent` as an Alert Method where alerts are written to the Application Event Log.
 
+Administrator permission is needed to register a new Source in the Application Event Log. Once the source is registered, Administrator permission is no longer needed. The command to register WebsiteFailedLogins as a source is as follows.
+
+```powershell
+New-EventLog -LogName Application -Source WebsiteFailedLogins
+```
 
 ### Standard User ###
 
