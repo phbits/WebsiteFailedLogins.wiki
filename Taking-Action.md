@@ -1,4 +1,4 @@
-This module serves as an Intrusion Detection System (IDS) where it only alerts when failed login attempts are found. This is because taking action has many nuances as described below. When taking action on an IP address, one must keep in mind the application being protected and data it has access to. A website hosting restricted data will be handled differently than others.
+This module serves as an Intrusion Detection System (IDS) where it only alerts when failed login attempts are found. This is because taking action has many nuances as described below. When taking action on an IP address, one must keep in mind the application being protected and data it has access to. More importantly, a website hosting restricted data will be handled differently than others.
 
 ## Considerations when blocking ##
 
@@ -16,5 +16,12 @@ This module serves as an Intrusion Detection System (IDS) where it only alerts w
 
 ## Action Techniques ##
 
-When taking action on results, it greatly depends on how WebsiteFailedLogins has been configured. The `Alert` setting drives how action is taken. When `WinEvent` is being used, another scheduled task script should be created to 
+There are two techniques one can use to take action. This is primarily focused on standalone systems.
+
+### WinEvent ###
+
+If alerts are being written to the Windows Event Log and WebsiteFailedLogins is running as a scheduled, then a Windows Event Trigger will need to be setup to run a PowerShell script when an alert is generated. 
+
+
+When `WinEvent` is being used, another scheduled task script should be created to 
 tbd
