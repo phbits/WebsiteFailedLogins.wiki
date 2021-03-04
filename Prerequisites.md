@@ -1,3 +1,5 @@
+Logparser and IIS log fields are the two prerequisites for this module.
+
 # Logparser #
 
 WebsiteFailedLogins only needs access to a folder containing `Logparser.exe` and `Logparser.dll`. A full installation is unnecessary but will still work.
