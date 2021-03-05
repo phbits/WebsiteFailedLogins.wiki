@@ -1,6 +1,6 @@
 ## [Website] FriendlyName ##
 
-Friendly name of website being monitored. Can be any string meeting the regex: `"^[a-zA-Z0-9-_\. ]{1,50}$"`. This value is logged in the message body allowing easier identification of website being monitored.
+Friendly name of website being monitored. Can be any string meeting the regex: `"^[a-zA-Z0-9-_\. ]{1,50}$"`. This value is logged in the message body allowing easier identification of the monitored website.
 
 #### Example Values ####
 ```ini
@@ -14,7 +14,7 @@ FriendlyName = Main Website 1
 
 The sitename of a website is logged in the IIS log field `s-sitename`. This value is used to identify the target website since multiple host headers and/or IP addresses can be bound to it.
 
-The PowerShell cmdlet `Get-IISSite` will show the ID for each website. That ID can be appended to W3SVC to create the sitename.
+The PowerShell cmdlet `Get-IISSite` will show the ID for each website. That ID can be appended to W3SVC to create the Sitename.
 
 As an example, a website with `ID = 1` would have `Sitename = w3svc1`.
 
@@ -25,17 +25,26 @@ Sitename = W3SVC1
 
 ## [Website] Authentication ##
 
-There are three options for choosing authentication.
+Choose one of the following three options for Authentication.
 
-1. `Basic` - This method of authentication occurs in the browser via request/response headers and will generate an HTTP 401 response when authentication fails. Authentication credentials are included in every request as base64 encoded values.
-2. `Windows` - Like basic authentication, this technique occurs in the browser via request/response headers and generates an HTTP 401 when authentication fails. NTLM is used almost exclusively since Kerberos requires additional server-side configurations and KDC accessibility.
-3. `Forms` - Authentication is handled solely by the website/application. Thus, requiring additional configuration settings to be specified (i.e. `UrlPath`) since not all implementations respond to failed authentication with an HTTP 401.
+### Basic ###
+This method of authentication occurs in the browser via request/response headers and will generate an HTTP 401 response when authentication fails. Authentication credentials are included in every request as base64 encoded values.
 
-   > **NOTE**: Forms authentication must use an HTTP POST (`cs-method`) when submitting login credentials.
+### Windows ###
+Like basic authentication, this technique occurs in the browser via request/response headers and generates an HTTP 401 when authentication fails. NTLM is used almost exclusively since Kerberos requires additional server-side configurations and KDC accessibility.
+
+### Forms ###
+Authentication is handled solely by the website/application and often implemented by the developer. Therefore how Forms authentication is implemented can vary widely. For this reason, an additional configuration setting needs to be specified: [UrlPath](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-urlpath). Additionally, authentication attempts must use an HTTP POST (IIS log field `cs-method`) when clients submit login credentials.
 
 #### Example Value ####
 ```ini
+Authentication = Basic
+```
+```ini
 Authentication = Windows
+```
+```ini
+Authentication = Forms
 ```
 
 ## [Website] HttpResponse ##
