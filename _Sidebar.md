@@ -23,3 +23,6 @@
 [Returned Object](https://github.com/phbits/WebsiteFailedLogins/wiki/Returned-Object)
 
 [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action)
+
+* [Event Trigger](https://github.com/phbits/WebsiteFailedLogins/wiki/Event-Trigger)
+
