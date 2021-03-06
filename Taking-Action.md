@@ -16,12 +16,7 @@ This module serves as an Intrusion Detection System (IDS) where it only alerts w
 
 ## Action Techniques ##
 
-There are two techniques one can use to take action. This is primarily focused on standalone systems.
+There are two techniques one can use to take action. 
 
-### WinEvent ###
-
-If alerts are being written to the Windows Event Log and WebsiteFailedLogins is running as a scheduled, then a Windows Event Trigger will need to be setup to run a PowerShell script when an alert is generated. 
-
-
-When `WinEvent` is being used, another scheduled task script should be created to 
-tbd
+1. [Event Trigger](https://github.com/phbits/WebsiteFailedLogins/wiki/Event-Trigger) - best when writing alerts to the Windows Event Log. This works well on standalone systems as well as those using Windows Event Collection (WEC).
+2. [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper) - The wrapping script is launched via Scheduled Tasks which then runs Invoke-WebsiteFailedLogins. It can then work with the returned object to perform any desired task.
