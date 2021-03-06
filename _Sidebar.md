@@ -26,3 +26,4 @@
 
 * [Event Trigger](https://github.com/phbits/WebsiteFailedLogins/wiki/Event-Trigger)
 
+* [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper)
