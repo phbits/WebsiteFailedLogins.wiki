@@ -1,0 +1,1 @@
+Using this technique, the wrapper script is launched via Scheduled Tasks which then runs `Invoke-WebsiteFailedLogins`. The returned object can then be processed as desired.
