@@ -107,23 +107,19 @@ $alertEvent = Get-WinEvent -FilterXml $xmlQuery
 <#
 # following is how to access the data.
 # UrlPath only available when Authentication=Forms
-$alertData.ClientIP = 127.0.0.1
-$alertData.FailedLogins = 20
-$alertData.Sitename = W3SVC1
-$alertData.IISLogPath = C:\inetpub\logs\LogFiles\W3SVC\
-$alertData.Authentication = Basic
-$alertData.HttpResponse = 401
-$alertData.UrlPath = /login.aspx
-$alertData.Start = 2021-01-26T18:17:51Z
+$alertData.ClientIP       # 10.0.0.11
+$alertData.FailedLogins   # 20
+$alertData.Sitename       # W3SVC1
+$alertData.IISLogPath     # C:\inetpub\logs\LogFiles\W3SVC\
+$alertData.Authentication # Forms
+$alertData.HttpResponse   # 401
+$alertData.UrlPath        # /login.aspx
+$alertData.Start          # 2021-01-26T18:17:51Z
 # End must be used with quotes due to "~"
-$alertData.'End~' = 2021-01-26T18:22:51Z
+$alertData.'End~'         # 2021-01-26T18:22:51Z
 #>
 
 # do something with $alertData here
 
 ```
 
-
-If alerts are being written to the Windows Event Log and WebsiteFailedLogins is running as a scheduled, then a Windows Event Trigger will need to be setup to run a PowerShell script when an alert is generated.
-
-When WinEvent is being used, another scheduled task script should be created to tbd
