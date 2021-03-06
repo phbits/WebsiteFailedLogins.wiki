@@ -19,4 +19,4 @@ This module serves as an Intrusion Detection System (IDS) where it only alerts w
 There are two techniques one can use to take action. 
 
 1. [Event Trigger](https://github.com/phbits/WebsiteFailedLogins/wiki/Event-Trigger) - best when writing alerts to the Windows Event Log. This works well on standalone systems as well as those using Windows Event Collection (WEC).
-2. [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper) - The wrapping script is launched via Scheduled Tasks which then runs Invoke-WebsiteFailedLogins. It can then work with the returned object to perform any desired task.
+2. [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper) - The wrapping script is launched via Scheduled Tasks which then runs Invoke-WebsiteFailedLogins. It can work with the returned object to perform any desired task.
