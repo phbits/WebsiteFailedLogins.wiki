@@ -19,8 +19,9 @@ The following is a list of advantages and disadvantages when using WebsiteFailed
 
 ### Advantages ###
 * No change to the request pipeline such as the web server (i.e. IIS), load balancers, etc.
-* Script only needs access to the IIS logs.
+* Module only needs read access to the IIS logs.
 * All components leverage Microsoft technologies.
+* Alert options include writing to Windows Event Log, SMTP, and standard out. Allowing it to be easily incorporated into nearly any environment.
 
 ### Disadvantages ###
 * Not realtime. Due to log drift and scheduling tasks, the shortest recommend reoccurrence is 5 minutes.
