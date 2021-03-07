@@ -6,7 +6,7 @@ There are three techniques for running this module.
 
 ## 1. PowerShell Prompt ##
 
-This method should be used before setting up as a scheduled task or within a wrapper. It involves calling `Invoke-WebsiteFailedLogins` directly from a PowerShell prompt. This is preferred since there are many validation checks to ensure everything runs error free. When there are no more errors, add the `-RunningConfig` switch when calling from a scheduled task or wrapper. Doing so skips nearly all of the validation checks making the script run faster.
+This method should be used before setting up as a scheduled task or within a wrapper. It involves calling `Invoke-WebsiteFailedLogins` directly from a PowerShell prompt. This is preferred since there are many validation checks to ensure everything runs error-free. When there are no more errors, add the `-RunningConfig` switch when calling from a scheduled task or wrapper. Doing so skips nearly all of the validation checks making the script run faster.
 
 Be sure to run the PowerShell prompt using the same user account that will be used as a scheduled task or called from a wrapper. Many potential issues are due to permissions.
 
@@ -14,7 +14,7 @@ Be sure to run the PowerShell prompt using the same user account that will be us
 
 For larger organizations, this method is likely preferred since the Smtp and/or WinEvent alert can be integrated into the appropriate channels (e.g. ticketing, SIEM, etc).
 
-Launching this module via Task Scheduler should occur more frequently than what is set for `StartTime` as this will provide overlap. For example, if this module was configured `StartTime = 1800` (30 minutes), scheduling it to run every 600 seconds (10 minutes) would provide overlap by including logs from the last three invocations. While this technique will result in an IP being reported multiple times for the same traffic, it also ensures IP traffic rates are calculated over a greater timespan. Additionally, this technique helps address log drift. Writing a log entry for each request as it comes is terribly inefficient. So IIS will queue a number of records to make a single write. This may cause a request to not show up in the log for some time and thus the term log drift. This overlapping approach aims at addressing this.
+Launching this module via Task Scheduler should occur more frequently than what is set for `StartTime` as this will provide overlap. For example, if this module was configured `StartTime = 1800` (30 minutes), scheduling it to run every 600 seconds (10 minutes) would provide overlap by including logs from the last three invocations. While this technique will result in an IP being reported multiple times for the same traffic, it also ensures IP traffic rates are calculated over a greater timespan. Additionally, this technique helps address log drift. Writing a log entry for each request as it comes is terribly inefficient. So IIS will queue several records to make a single write. This may cause a request to not show up in the log for some time and thus the term log drift. This overlapping approach aims at addressing this.
 
 The shortest occurrence one should use with this module is 5 minutes. If a shorter window is necessary, consider implementing a real-time monitor via ModSecurity or similar Web Application Firewall (WAF).
 
@@ -25,7 +25,8 @@ Once the configuration file has been finalized and no longer produces errors, co
 This technique requires invoking WebsiteFailedLogins within another PowerShell script that would be launched via Scheduled Tasks. The benefit is having any combination of custom logic to process results. For example, 
 * Results can be formatted and submitted to abuseipdb.com
 * Results can be immediately blocked in IIS using cmdlets from the [IISAdministration](https://docs.microsoft.com/en-us/powershell/module/iisadministration/) module
-* Results can be blocked any programmatically feasible way
+* Results can be blocked in any programmatically feasible way
 * Vulnerability scanners can be excluded
 * Previously blocked IPs can be removed after some timespan
 
+A PowerShell [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper) is available under [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action).
