@@ -20,6 +20,8 @@ The shortest occurrence one should use with this module is 5 minutes. If a short
 
 Once the configuration file has been finalized and no longer produces errors, consider running `Invoke-WebsiteFailedLogins` with the `-RunningConfig` switch. Doing so will exclude validation checks against the configuration file and only perform the necessary operations of massaging various settings.
 
+There's related information about Task Scheduling in the [Event Trigger](https://github.com/phbits/WebsiteFailedLogins/wiki/Event-Trigger) section under [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action).
+
 ## 3. Invoked by a Wrapper ##
 
 This technique requires invoking WebsiteFailedLogins within another PowerShell script that would be launched via Scheduled Tasks. The benefit is having any combination of custom logic to process results. For example, 
