@@ -1,6 +1,6 @@
 Welcome to the WebsiteFailedLogins wiki! Here you'll find more detailed information and content not included in README.md.
 
-### Module Description ###
+## Module Description ##
 
 This PowerShell module was created to identify the following scenarios affecting IIS hosted websites.
 
@@ -13,3 +13,15 @@ It leverages Microsoft Logparser and a configuration file to parse the target we
 To be clear, this module serves as an Intrusion Detection System (IDS) where it only alerts when failed login attempts are found. For more information about how to do something with an alert see: [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action).
 
 WebsiteFailedLogins will not work on websites/applications using a Single Sign-On (SSO) provider. This is because authentication happens against the SSO service before the authenticated user is redirected back to the website/application.
+
+## Advantages & Disadvantages ##
+The following is a list of advantages and disadvantages when using WebsiteFailedLogins as a detection mechanism.
+
+### Advantages ###
+* No change to the request pipeline such as the web server (i.e. IIS), load balancers, etc.
+* Script only needs access to the IIS logs.
+* All components leverage Microsoft technologies.
+
+### Disadvantages ###
+* Not realtime. Due to log drift and scheduling tasks, the shortest recommend reoccurrence is 5 minutes.
+* Detection only. Taking action requires customization.
