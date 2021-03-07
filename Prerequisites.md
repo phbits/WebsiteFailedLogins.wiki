@@ -23,4 +23,4 @@ IIS must log using the W3C format and include the following fields.
 
 Logparser will perform a recursive search so specify the parent folder in the configuration file.
 
-While Logparser is very fast, the amount of logs it must parse will be the greatest impact on performance. See the following link for details: https://github.com/phbits/WebsiteFailedLogins/wiki/Performance
+While Logparser is very fast, the amount of logs it must parse will have the greatest impact on performance. See the following link for details: https://github.com/phbits/WebsiteFailedLogins/wiki/Performance
