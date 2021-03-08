@@ -4,7 +4,7 @@ The following subpages provide information on how to investigate alerts.
 
 * [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-TotalFailedLogins)
 
-> **Note**: IIS logs in UTC.
+> **Note**: IIS logs in UTC so the Logparser queries will also use UTC.
 
 ## Additional Information ##
 
