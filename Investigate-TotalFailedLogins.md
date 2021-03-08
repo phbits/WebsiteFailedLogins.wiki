@@ -1,4 +1,6 @@
-When the total number of failed logins are unusually high, this can be an indicator of distributed brute force or distributed password spraying. The first step is to identify the IP addresses involved and their failed login count.
+When the [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-totalfailedlogins) threshold has been met or exceeded, it can be an indicator of distributed brute force or distributed password spraying. The first step is to identify the IP addresses involved and their failed login count.
+
+Depending on how thresholds are set, a single client IP address could also trigger this threshold creating a false-positive. Be sure to investigate before building automation around this setting.
 
 
 ## Alert Raised ##
@@ -56,10 +58,10 @@ ORDER BY FailedLoginCount DESC
 -- End PerIPFailedLogins.sql --
 ```
 
-2. Run the query using the following command. The Logparser Datagrid window should pop up with the results.
+2. Run the query using the following command. The Logparser Datagrid window will pop up with the results.
 
 ```
 logparser.exe -recurse:-1 -i:IISW3C file:PerIPFailedLogins.sql
 ```
 
-3. Having identified the involved IP addresses, use the above technique for 'Per IP Entries' to review requests from each Client IP address.
+3. Having identified the involved IP addresses, use the technique described in [Investigating FailedLoginsPerIP](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-FailedLoginsPerIP) to further research each IP address.
