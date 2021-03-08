@@ -27,3 +27,7 @@
 * [Event Trigger](https://github.com/phbits/WebsiteFailedLogins/wiki/Event-Trigger)
 
 * [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper)
+
+[Investigating Alerts](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigating-Alerts)
+
+* [FailedLoginsPerIP](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-FailedLoginsPerIP)
