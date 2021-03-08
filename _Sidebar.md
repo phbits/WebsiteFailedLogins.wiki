@@ -31,3 +31,5 @@
 [Investigating Alerts](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigating-Alerts)
 
 * [FailedLoginsPerIP](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-FailedLoginsPerIP)
+
+* [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-TotalFailedLogins)
