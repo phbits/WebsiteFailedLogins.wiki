@@ -36,6 +36,9 @@ Like basic authentication, this technique occurs in the browser via request/resp
 ### Forms ###
 Authentication is handled solely by the website/application and often implemented by the developer. Therefore how Forms authentication is implemented can vary widely. For this reason, an additional configuration setting needs to be specified: [UrlPath](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-urlpath). Additionally, authentication attempts must use an HTTP POST (IIS log field `cs-method`) when clients submit login credentials.
 
+### Unconventional Methods ###
+If the prior three techniques don't work, a custom Logparser query can be used to properly identify login requests. Just open a new Issue.
+
 #### Example Value ####
 ```ini
 Authentication = Basic
