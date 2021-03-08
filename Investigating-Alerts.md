@@ -2,7 +2,7 @@ The following subpages provide information on how to investigate alerts.
 
 * [FailedLoginsPerIP](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-FailedLoginsPerIP)
 
-* TotalFailedLogins
+* [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-TotalFailedLogins)
 
 ## Additional Information ##
 
