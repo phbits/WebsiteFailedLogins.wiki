@@ -39,7 +39,7 @@ WHERE s-sitename LIKE 'W3SVC2'
 logparser.exe -recurse:-1 -i:IISW3C -o:CSV file:ClientIPRequests.sql
 ```
 
-3. Review the results in `ResultsFile.csv`. See Additional Information section for things to look for.
+3. Review the results in `ResultsFile.csv`. See [Additional Information](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigating-Alerts#additional-information) section for things to look for.
 
 > NOTE: IIS logs date/time in UTC.
 
