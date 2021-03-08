@@ -18,11 +18,13 @@ WebsiteFailedLogins will not work on websites/applications using a Single Sign-O
 The following is a list of advantages and disadvantages when using WebsiteFailedLogins as a detection mechanism.
 
 ### Advantages ###
-* No change to the request pipeline such as the web server (i.e. IIS), load balancers, etc.
+* No change to the request pipeline (i.e. web server (IIS), load balancer, etc.).
 * Module only needs read access to the IIS logs.
 * All components leverage Microsoft technologies.
-* Alert options include writing to Windows Event Log, SMTP, and standard out. Allowing it to be easily incorporated into nearly any environment.
+* Alert options include writing to Windows Event Log, SMTP, and standard out. Allowing easy integration into any environment.
+* Alert data can be formatted in xml, json, or key/value text.
 
 ### Disadvantages ###
 * Not realtime. Due to log drift and scheduling tasks, the shortest recommend reoccurrence is 5 minutes.
 * Detection only. Taking action requires customization.
+* Unconventional authentication methods require customization.
