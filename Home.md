@@ -19,7 +19,7 @@ The following is a list of advantages and disadvantages when using WebsiteFailed
 
 ### Advantages ###
 * No change to the request pipeline (i.e. web server (IIS), load balancer, etc.).
-* Module only needs read access to the IIS logs.
+* Only read access to the IIS logs is required.
 * All components leverage Microsoft technologies.
 * Alert options include writing to Windows Event Log, SMTP, and standard out. Allowing easy integration into any environment.
 * Alert data can be formatted in xml, json, or key/value text.
