@@ -20,13 +20,15 @@ From = WebsiteFailedLogins@domain.com
 
 ## [Smtp] Subject ##
 
-Email subject for the alert. When an alert is generated, the email subject is modified. Using the Example Value, here is how the email subject will look for each alert.
+Email subject for the alert. When an alert is generated, the email subject is modified. 
 
-* `FailedLoginsPerIP` - [FailedLoginsPerIP][1.1.1.1] W3SVC1 Website Failed Logins Alert
+Using the Example Value, here is how the email subject will look for each alert.
 
-* `TotalFailedLogins` - [TotalFailedLogins] W3SVC1 Website Failed Logins Alert
-
-* `TerminatingError` - [TerminatingError] W3SVC1 Website Failed Logins Alert
+> ```
+> FailedLoginsPerIP: [FailedLoginsPerIP][1.1.1.1] W3SVC1 Website Failed Logins Alert
+> TotalFailedLogins: [TotalFailedLogins] W3SVC1 Website Failed Logins Alert
+> TerminatingError:  [TerminatingError] W3SVC1 Website Failed Logins Alert
+> ```
 
 
 #### Example Value ####
