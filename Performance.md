@@ -1,6 +1,6 @@
-The greatest performance impact on this module is providing Logparser gigabytes upon gigabytes of logs. This can easily happen since logparser recursively searches the provided [LogPath](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-logpath). 
+The greatest performance impact on WebsiteFailedLogins is providing Logparser gigabytes upon gigabytes of logs. This can easily happen since Logparser recursively searches the provided [LogPath](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-logpath). 
 
-To address this issue, practice good log maintenance. Place older logs in an archive allowing logparser to only scan what's necessary. Doing so will greatly improve performance.
+To fix this issue, practice good log maintenance. Place older logs in an archive allowing logparser to only scan what's necessary. Doing so will greatly improve performance.
 
 At minimum, logparser needs access to logs beginning with [StartTime](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-starttime) (e.g. `(Get-Date).ToUniversalTime().AddSeconds(<StartTime> * -1)`) to the most current (e.g. `[System.DateTime]::Now.ToUniversalTime()`).
 
