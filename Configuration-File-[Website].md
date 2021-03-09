@@ -36,8 +36,8 @@ Like basic authentication, this technique occurs in the browser via request/resp
 ### Forms ###
 Authentication is handled solely by the website/application and often implemented by the developer. Therefore how Forms authentication is implemented can vary widely. For this reason, an additional configuration setting needs to be specified: [UrlPath](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-urlpath). Additionally, authentication attempts must use an HTTP POST (IIS log field `cs-method`) when clients submit login credentials.
 
-### Unconventional Methods ###
-If the prior three techniques don't work, a custom Logparser query can be used to properly identify login requests. Just open a new Issue.
+#### Unconventional Methods ####
+If the prior three authentication methods don't work, a custom Logparser query can be used to properly identify login requests. Just open a new Issue.
 
 #### Example Value ####
 ```ini
@@ -74,15 +74,15 @@ UrlPath = /login.aspx
 
 ## [Website] LogPath ##
 
-Folder containing the IIS logs for the target website. For best performance archive old logs so they no longer reside in this directory. This is because Logparser will recursively check every log in the specified folder and will incur a significant performance hit if there are gigabytes upon gigabytes of logs.
-
-If the environment is a web server farm, specify the parent folder containing IIS logs from each server. Logparser will recursively search the provided directory. The example value is configured as `LogPath = D:\inetpub\logs\LogFiles\W3SVC1`, so IIS logs from all servers should be subfolders as shown below.
+Folder containing the IIS logs for the target website. If the environment is a web server farm, specify the parent folder containing IIS logs from each server. Logparser will recursively search the provided directory. The example value is configured as `LogPath = D:\inetpub\logs\LogFiles\W3SVC1`, so IIS logs from all servers should be subfolders as shown below.
 ```text
 W3SVC1
     ├───Server1
     ├───Server2
     └───Server3
 ```
+
+This setting has the greatest impact on performance. While Logparser is very fast, providing it gigabytes upon gigabytes of logs will be the greatest performance hit. For more information read [Performance](https://github.com/phbits/WebsiteFailedLogins/wiki/Performance).
 
 #### Example Value ####
 ```ini
@@ -100,11 +100,16 @@ FailedLoginsPerIP = 20
 
 ## [Website] TotalFailedLogins ##
 
-The total number of failed logins having occurred since the `StartTime` that will trigger an alert. This technique is useful for identifying failed logins where multiple IP addresses operate at a threshold below what is set for `FailedLoginsPerIP`.
+The total number of failed logins having occurred since the `StartTime` that will trigger an alert. 
+
+This technique is useful for identifying failed logins where multiple IP addresses operate at a threshold below what is set for `FailedLoginsPerIP`. Depending on how this threshold is set, it could be triggered by a single IP address. This requires investigation
+
+
+# revisit #
 
 #### Example Value ####
 ```ini
-TotalFailedLogins = 40
+TotalFailedLogins = 100
 ```
 
 ## [Website] StartTime ##
