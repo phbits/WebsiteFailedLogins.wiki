@@ -1,6 +1,6 @@
 When the [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-totalfailedlogins) threshold has been met or exceeded, it can be an indicator of distributed brute force or distributed password spraying. The first step is to identify the IP addresses involved and their failed login count.
 
-Depending on how thresholds are set, a single client IP address could also trigger this threshold creating a false-positive. Be sure to investigate before building automation around this setting.
+Depending on how thresholds are set, a single client IP address could also trigger this threshold creating a false-positive. For this reason, a hashtable called `ClientIpList` is included with the results. It includes IP addresses exceeding 20% of the threshold as they should be the major contributors to tripping this threshold. It also prevents having a lengthy list of IP addresses with just a single failed login.
 
 
 ## Alert Raised ##
