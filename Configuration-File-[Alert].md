@@ -32,9 +32,14 @@ Method = none
 
 The message data of an alert can be formatted three different ways to make integration easier. Choose one.
 
-* `text` - each key value pair is printed on a line as `key = value`.
-* `xml` - hashtable is serialized to xml. To deserialize the xml back into a hashtable use `[System.Management.Automation.PSSerializer]::Deserialize($obj)`.
-* `json` - hashtable is serialezed to json using `ConvertTo-Json`. Use `ConvertFrom-Json` to deserialize.
+### text ###
+`text`, each key value pair is printed on a line as `key = value`.
+
+### xml ###
+`xml`, hashtable is serialized to xml. To deserialize the xml back into a hashtable use `[System.Management.Automation.PSSerializer]::Deserialize($obj)`.
+
+### json ###
+`json`, hashtable is serialezed to json using `ConvertTo-Json`. Use `ConvertFrom-Json` to deserialize.
 
 #### Example Value ####
 ```ini
