@@ -36,7 +36,8 @@ The message data of an alert can be formatted three different ways to make integ
 `text`, each key value pair is printed on a line as `key = value`.
 
 ### xml ###
-`xml`, hashtable is serialized to xml. To deserialize the xml back into a hashtable use `[System.Management.Automation.PSSerializer]::Deserialize($obj)`.
+`xml`, hashtable is serialized to xml. To deserialize the xml back into a hashtable use:
+> `[System.Management.Automation.PSSerializer]::Deserialize($obj)`.
 
 ### json ###
 `json`, hashtable is serialezed to json using `ConvertTo-Json`. Use `ConvertFrom-Json` to deserialize.
