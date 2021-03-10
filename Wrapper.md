@@ -84,7 +84,9 @@ if ($Results.HasResults -eq $true)
     {
         # Example Hashtable data:
         #
-        # $Results.TotalFailedLogins.TotalFailedLogins # 30
+        # $Results.TotalFailedLogins.TotalFailedLogins # 100
+        # $Results.TotalFailedLogins.ClientIpList      # hashtable
+        # $Results.TotalFailedLogins.ClientIpList['1.1.1.1']      # 90
         # $Results.TotalFailedLogins.Sitename          # W3SVC1
         # $Results.TotalFailedLogins.IISLogPath        # D:\logs\W3SVC1
         # $Results.TotalFailedLogins.Authentication    # Forms
