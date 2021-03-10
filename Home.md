@@ -28,3 +28,4 @@ The following is a list of advantages and disadvantages when using WebsiteFailed
 * Not realtime. Due to log drift and scheduling tasks, the shortest recommend reoccurrence is 5 minutes.
 * Detection only. Taking action requires customization.
 * Unconventional authentication methods require customization.
+* Is not backed by a Machine Learning (ML), Artificial Intelligence (AI), or heuristics engine.
