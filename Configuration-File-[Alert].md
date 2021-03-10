@@ -1,12 +1,20 @@
-WebsiteFailedLogins will only alert when a threshold has been met or exceeded. The following are methods in which alert are generated and the format of the alert data.
+WebsiteFailedLogins will only alert when a threshold has been met or exceeded. The following are methods in which alerts are generated and the desired format of alert data.
 
 ## [Alert] Method ##
 
-Three alert methods are available to choose from. While `stdout` is always used, one can use both `Smtp` and `WinEvent`, just one, or none. 
+Three alert methods are available. While `Standard Out` is always used, one can use both `Smtp` and `WinEvent`, just one, or none. 
 
-* `Smtp` - Sends alert via SMTP (email). Has ability to ingest a credential file to enable authenticated SMTP. This can be useful when integrating with ticketing systems or even monitoring stand-alone systems. See configuration settings for details.
-* `WinEvent` - Writes an event to the Windows Application event log. This option is useful when integrating with centralized log collection though my require modifying log shipping policies. See configuration settings for details.
-* `Standard Out (stdout)` - This option is always enabled. Since an object is returned it allows one to build a wrapper that can take action on the alerts.
+### Smtp ###
+`Smtp` will send alerts via SMTP (email). Has ability to ingest a credential file to enable authenticated SMTP. This can be useful when integrating with ticketing systems or even monitoring stand-alone systems. See [[Smtp]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BSmtp%5D) configuration settings for details.
+
+### WinEvent ###
+`WinEvent` writes an event to the Windows Application event log. This option is useful when integrating with centralized log collection though my require modifying log shipping policies. See [[WinEvent]](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWinEvent%5D) configuration settings for details.
+
+### Standard Out ###
+This option is always enabled. An object is returned every time `Invoke-WebsiteFailedLogins` is launched. Review the following for information on how to work with the returned object.
+ * [How to Launch](https://github.com/phbits/WebsiteFailedLogins/wiki/How-to-Launch)
+ * [Returned Object](https://github.com/phbits/WebsiteFailedLogins/wiki/Returned-Object)
+ * [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action)
 
 
 #### Example Values ####
@@ -25,10 +33,16 @@ Method = none
 The message data of an alert can be formatted three different ways to make integration easier. Choose one.
 
 * `text` - each key value pair is printed on a line as `key = value`.
-* `xml` - hashtable is serialized to xml. To deserialize the xml back into a hashtable by using `[System.Management.Automation.PSSerializer]::Deserialize($obj)`.
-* `json` - hashtable is serialezed to json using `ConvertTo-Json`. Use `ConvertFrom-Json` to consume the json object.
+* `xml` - hashtable is serialized to xml. To deserialize the xml back into a hashtable use `[System.Management.Automation.PSSerializer]::Deserialize($obj)`.
+* `json` - hashtable is serialezed to json using `ConvertTo-Json`. Use `ConvertFrom-Json` to deserialize.
 
 #### Example Value ####
 ```ini
 DataType = text
+```
+```ini
+DataType = xml
+```
+```ini
+DataType = json
 ```
