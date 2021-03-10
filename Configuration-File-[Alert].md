@@ -30,7 +30,9 @@ Method = none
 
 ## [Alert] DataType ##
 
-The message data of an alert can be formatted three different ways to make integration easier. Choose one.
+The message data of an alert can be formatted in three different ways to make integration easier. Choose one.
+
+This only impacts alerts using Smtp or WinEvent. When using Smtp, the message body will be formatted according to this setting. For WinEvent it will be the message data.
 
 ### text ###
 `text`, each key value pair is printed on a line as `key = value`.
