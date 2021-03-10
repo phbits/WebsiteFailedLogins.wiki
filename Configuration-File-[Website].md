@@ -82,7 +82,7 @@ W3SVC1
     └───Server3
 ```
 
-This setting has the greatest impact on performance. While Logparser is very fast, providing it gigabytes upon gigabytes of logs will be the greatest performance hit. For more information read [Performance](https://github.com/phbits/WebsiteFailedLogins/wiki/Performance).
+This setting has the greatest impact on performance. While Logparser is very fast, providing it gigabytes upon gigabytes of logs will have the greatest impact on performance. For more information read [Performance](https://github.com/phbits/WebsiteFailedLogins/wiki/Performance).
 
 #### Example Value ####
 ```ini
@@ -102,10 +102,8 @@ FailedLoginsPerIP = 20
 
 The total number of failed logins having occurred since the `StartTime` that will trigger an alert. 
 
-This technique is useful for identifying failed logins where multiple IP addresses operate at a threshold below what is set for `FailedLoginsPerIP`. Depending on how this threshold is set, it could be triggered by a single IP address. This requires investigation
+This technique is useful for identifying failed logins where multiple IP addresses operate at a threshold below what is set for `FailedLoginsPerIP`. Depending on how thresholds are set, TotalFailedLogins could be triggered by a single IP address or many. Check out [Investigate TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Investigate-TotalFailedLogins) for more information.
 
-
-# revisit #
 
 #### Example Value ####
 ```ini
@@ -116,9 +114,9 @@ TotalFailedLogins = 100
 
 Number of seconds from when the script is launched to establish the `StartTime`. Any requests from that point forward will be included. Since IIS logs via UTC, all timestamps use UTC as well.
 
-For example, if the window is 1800 seconds (30 minutes), `StartTime` will be calculated using: `(Get-Date).ToUniversalTime().AddSeconds(-1800)`
+For example, if `StartTime = 1800` (30 minutes), StartTime will be calculated using: `(Get-Date).ToUniversalTime().AddSeconds(-1800)`
 
-Recommend establishing this setting so there's overlap with prior invokations. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched. While this may cause an IP to be flagged multiple times for the same traffic, it ensures failed logins are calculated across each time the module is launched and aims at preventing traffic from flying under the radar.
+Recommend establishing this setting so there's overlap with prior invocations. Suppose WebsiteFailedLogins is launched every 10 minutes (600 seconds); then using `StartTime = 1800` provides sufficient overlap by including logs from the last three times WebsiteFailedLogins was launched. While this may cause an IP to be flagged multiple times for the same traffic, it ensures failed logins are calculated across each time the module is launched and aims at preventing traffic from flying under the radar.
 
 #### Example Value ####
 ```ini
