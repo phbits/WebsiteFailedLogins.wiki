@@ -12,9 +12,9 @@ Be sure to run the PowerShell prompt using the same user account that will be us
 
 ## 2. Scheduled Task ##
 
-For larger organizations, this method is likely preferred since the Smtp and/or WinEvent alert can be integrated into the appropriate channels (e.g. ticketing, SIEM, etc).
+For larger organizations, this method is likely preferred since the Smtp and/or WinEvent alert can be integrated into the appropriate channels (e.g. ticketing, syslog, etc).
 
-Launching this module via Task Scheduler should occur more frequently than what is set for `StartTime` as this will provide overlap. For example, if this module was configured `StartTime = 1800` (30 minutes), scheduling it to run every 600 seconds (10 minutes) would provide overlap by including logs from the last three invocations. While this technique will result in an IP being reported multiple times for the same traffic, it also ensures IP traffic rates are calculated over a greater timespan. Additionally, this technique helps address log drift. Writing a log entry for each request as it comes is terribly inefficient. So IIS will queue several records to make a single write. This may cause a request to not show up in the log for some time and thus the term log drift.
+Launching this module via Task Scheduler should occur more frequently than what is set for `StartTime` as this will provide overlap. For example, if this module was configured `StartTime = 1800` (30 minutes), scheduling it to run every 600 seconds (10 minutes) would provide overlap by including logs from the prior invocations. While this technique will result in an IP being reported multiple times for the same traffic, it also ensures IP traffic rates are calculated over a greater timespan. Additionally, this technique helps address log drift which is a byproduct of IIS logging. Writing a log entry for each request as it comes is inefficient. So IIS will queue several records to make a single write. This may cause a request to not show up in the log for some time and thus the term log drift.
 
 The shortest reoccurrence one should use with this module is 5 minutes. If a shorter window is necessary, consider implementing a real-time monitor via ModSecurity or similar Web Application Firewall (WAF).
 
@@ -34,3 +34,5 @@ This technique requires invoking WebsiteFailedLogins within another PowerShell s
 * Previously blocked IPs can be removed after some timespan
 
 A PowerShell [Wrapper](https://github.com/phbits/WebsiteFailedLogins/wiki/Wrapper) is available under [Taking Action](https://github.com/phbits/WebsiteFailedLogins/wiki/Taking-Action).
+
+Before taking this approach, be certain all errors have been resolved as mentioned in the first section [PowerShell Prompt](https://github.com/phbits/WebsiteFailedLogins/wiki/How-to-Launch#1-powershell-prompt). Then use the `-RunningConfig` switch within the wrapper.
