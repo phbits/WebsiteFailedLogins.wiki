@@ -32,3 +32,5 @@ The following object is returned by `Invoke-WebsiteFailedLogins`.
     <key 'ErrorMessages'><value [object[]]> # array of error messages.
 }
 ```
+
+As a reminder, `$returnedObj.TotalFailedLogins.ClientIpList` will be a `hashtable` of IP addresses and their failed login count. However, IP addresses that have less than 20% of the [TotalFailedLogins](https://github.com/phbits/WebsiteFailedLogins/wiki/Configuration-File-%5BWebsite%5D#website-totalfailedlogins) setting will not appear in this list. That is to prevent large lists of IP addresses with just a few failed logins.
