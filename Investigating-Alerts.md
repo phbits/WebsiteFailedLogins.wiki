@@ -39,7 +39,7 @@ Check whois to get more information about the IP address. Is it part of a securi
 Check IP reputation services to identify whether other attacks have been reported from this IP address. SANS offers a great service. Just place the IP address in the search box at: https://isc.sans.edu/ipinfo.html
 
 ### IP Geolocation ###
-While not 100% accurate, getting reliable geolocation data can help build context around the client IP address. [MAXMIND](https://www.maxmind.com/en/home) has been surprisingly accurate.
+While not 100% accurate, getting reliable geolocation data can help build context around the client IP address. [MAXMIND](https://www.maxmind.com/en/home) has been incredibly accurate.
 
 ### Cross-Check Logs ###
 Consider performing a cross-check of other internal logs for indications of abuse from the IP address. A good place to start would be perimeter flow data and/or firewall logs.
